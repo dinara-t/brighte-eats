@@ -2,10 +2,14 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Lead } from "../types/lead";
 
-const dataDirectory = path.join(process.cwd(), "data");
-const dataFile = path.join(dataDirectory, "leads.json");
+const getDataFile = (): string =>
+  process.env.LEADS_DATA_FILE ??
+  path.join(process.cwd(), "data", "leads.json");
 
-const ensureDataFile = async (): Promise<void> => {
+const ensureDataFile = async (): Promise<string> => {
+  const dataFile = getDataFile();
+  const dataDirectory = path.dirname(dataFile);
+
   await mkdir(dataDirectory, { recursive: true });
 
   try {
@@ -13,11 +17,12 @@ const ensureDataFile = async (): Promise<void> => {
   } catch {
     await writeFile(dataFile, "[]", "utf8");
   }
+
+  return dataFile;
 };
 
 export const getLeads = async (): Promise<Lead[]> => {
-  await ensureDataFile();
-
+  const dataFile = await ensureDataFile();
   const contents = await readFile(dataFile, "utf8");
   const parsed: unknown = JSON.parse(contents);
 
@@ -29,6 +34,7 @@ export const getLeads = async (): Promise<Lead[]> => {
 };
 
 export const addLead = async (lead: Lead): Promise<Lead> => {
+  const dataFile = await ensureDataFile();
   const leads = await getLeads();
 
   leads.push(lead);
