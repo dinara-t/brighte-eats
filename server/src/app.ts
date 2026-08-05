@@ -1,5 +1,6 @@
 import cors from "cors";
 import express from "express";
+import { leadsRouter } from "./routes/leads";
 
 export const app = express();
 
@@ -16,3 +17,5 @@ app.get("/api/health", (_request, response) => {
     status: "ok",
   });
 });
+
+app.use("/api/leads", leadsRouter);

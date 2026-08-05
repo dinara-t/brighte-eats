@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "id": "5170ecc1-c9cf-49ac-ab6a-0a90482350fc",
+    "name": "Alex Smith",
+    "email": "alex@example.com",
+    "mobile": "0412 345 678",
+    "postcode": "2000",
+    "services": [
+      "delivery",
+      "payment"
+    ],
+    "createdAt": "2026-08-05T02:42:13.377Z"
+  }
+]
