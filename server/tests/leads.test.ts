@@ -36,8 +36,8 @@ describe("leads API", () => {
 
   test("creates a lead and returns it from the list endpoint", async () => {
     const leadInput = {
-      name: "Alex Smith",
-      email: "alex@example.com",
+      name: "John Doe",
+      email: "john@example.com",
       mobile: "0412 345 678",
       postcode: "2000",
       services: ["delivery", "payment"],
