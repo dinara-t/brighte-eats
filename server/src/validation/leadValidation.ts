@@ -8,13 +8,13 @@ type FieldErrors = Partial<Record<keyof CreateLeadInput, string>>;
 
 type ValidationResult =
   | {
-      success: true;
-      data: CreateLeadInput;
-    }
+    success: true;
+    data: CreateLeadInput;
+  }
   | {
-      success: false;
-      errors: FieldErrors;
-    };
+    success: false;
+    errors: FieldErrors;
+  };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -69,19 +69,19 @@ export const validateCreateLead = (
     errors.email = "Enter a valid email address";
   }
 
- const mobileDigits = mobile.replace(/\D/g, "");
-const hasValidMobileCharacters =
-  /^\+?[\d\s()-]+$/.test(mobile);
+  const mobileDigits = mobile.replace(/\D/g, "");
+  const hasValidMobileCharacters =
+    /^\+?[\d\s()-]+$/.test(mobile);
 
-if (!mobile) {
-  errors.mobile = "Mobile is required";
-} else if (
-  !hasValidMobileCharacters ||
-  mobileDigits.length < 8 ||
-  mobileDigits.length > 15
-) {
-  errors.mobile = "Enter a valid mobile number";
-}
+  if (!mobile) {
+    errors.mobile = "Mobile is required";
+  } else if (
+    !hasValidMobileCharacters ||
+    mobileDigits.length < 8 ||
+    mobileDigits.length > 15
+  ) {
+    errors.mobile = "Enter a valid mobile number";
+  }
 
   if (!postcode) {
     errors.postcode = "Postcode is required";

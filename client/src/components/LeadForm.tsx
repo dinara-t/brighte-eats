@@ -1,6 +1,6 @@
 import {
   useState,
- type SubmitEvent,
+  type SubmitEvent,
 } from "react";
 import {
   ApiError,
@@ -32,11 +32,11 @@ const validateForm = (
 ): LeadFieldErrors => {
   const errors: LeadFieldErrors = {};
 
-if (!values.name.trim()) {
-  errors.name = "Name is required";
-} else if (values.name.trim().length > 100) {
-  errors.name = "Name must be 100 characters or fewer";
-}
+  if (!values.name.trim()) {
+    errors.name = "Name is required";
+  } else if (values.name.trim().length > 100) {
+    errors.name = "Name must be 100 characters or fewer";
+  }
 
   if (!values.email.trim()) {
     errors.email = "Email is required";
@@ -48,20 +48,20 @@ if (!values.name.trim()) {
     errors.email = "Enter a valid email address";
   }
 
-const mobile = values.mobile.trim();
-const mobileDigits = mobile.replace(/\D/g, "");
-const hasValidMobileCharacters =
-  /^\+?[\d\s()-]+$/.test(mobile);
+  const mobile = values.mobile.trim();
+  const mobileDigits = mobile.replace(/\D/g, "");
+  const hasValidMobileCharacters =
+    /^\+?[\d\s()-]+$/.test(mobile);
 
-if (!mobile) {
-  errors.mobile = "Mobile is required";
-} else if (
-  !hasValidMobileCharacters ||
-  mobileDigits.length < 8 ||
-  mobileDigits.length > 15
-) {
-  errors.mobile = "Enter a valid mobile number";
-}
+  if (!mobile) {
+    errors.mobile = "Mobile is required";
+  } else if (
+    !hasValidMobileCharacters ||
+    mobileDigits.length < 8 ||
+    mobileDigits.length > 15
+  ) {
+    errors.mobile = "Enter a valid mobile number";
+  }
 
   if (!values.postcode.trim()) {
     errors.postcode = "Postcode is required";
@@ -120,8 +120,8 @@ export const LeadForm = ({
       services: checked
         ? [...current.services, service]
         : current.services.filter(
-            (selected) => selected !== service,
-          ),
+          (selected) => selected !== service,
+        ),
     }));
 
     setFieldErrors((current) => ({
@@ -133,9 +133,9 @@ export const LeadForm = ({
     setSuccessMessage("");
   };
 
- const handleSubmit = async (
-  event: SubmitEvent<HTMLFormElement>,
-) => {
+  const handleSubmit = async (
+    event: SubmitEvent<HTMLFormElement>,
+  ) => {
     event.preventDefault();
 
     const validationErrors = validateForm(values);
@@ -199,13 +199,13 @@ export const LeadForm = ({
       >
         <div className="form-field">
           <label htmlFor="name">Name</label>
-         <input
-  id="name"
-  name="name"
-  type="text"
-  autoComplete="name"
-  maxLength={100}
-  value={values.name}
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            maxLength={100}
+            value={values.name}
             onChange={(event) =>
               updateField("name", event.target.value)
             }

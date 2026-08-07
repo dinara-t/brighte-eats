@@ -12,19 +12,19 @@ const ensureDataFile = async (): Promise<string> => {
 
   await mkdir(dataDirectory, { recursive: true });
 
- try {
-  await readFile(dataFile, "utf8");
-} catch (error) {
-  if (
-    error instanceof Error &&
-    "code" in error &&
-    error.code === "ENOENT"
-  ) {
-    await writeFile(dataFile, "[]", "utf8");
-  } else {
-    throw error;
+  try {
+    await readFile(dataFile, "utf8");
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      "code" in error &&
+      error.code === "ENOENT"
+    ) {
+      await writeFile(dataFile, "[]", "utf8");
+    } else {
+      throw error;
+    }
   }
-}
 
   return dataFile;
 };
