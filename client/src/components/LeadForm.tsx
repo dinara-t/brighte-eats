@@ -1,12 +1,13 @@
 import {
   useState,
-  type FormEvent,
+ type SubmitEvent,
 } from "react";
 import {
   ApiError,
   createLead,
 } from "../api/leads";
 import {
+  SERVICE_LABELS,
   SERVICE_TYPES,
   type CreateLeadInput,
   type Lead,
@@ -26,20 +27,16 @@ const initialValues: CreateLeadInput = {
   services: [],
 };
 
-const serviceLabels: Record<ServiceType, string> = {
-  delivery: "Delivery",
-  "pick-up": "Pick-up",
-  payment: "Payment",
-};
-
 const validateForm = (
   values: CreateLeadInput,
 ): LeadFieldErrors => {
   const errors: LeadFieldErrors = {};
 
-  if (!values.name.trim()) {
-    errors.name = "Name is required";
-  }
+if (!values.name.trim()) {
+  errors.name = "Name is required";
+} else if (values.name.trim().length > 100) {
+  errors.name = "Name must be 100 characters or fewer";
+}
 
   if (!values.email.trim()) {
     errors.email = "Email is required";
@@ -51,16 +48,20 @@ const validateForm = (
     errors.email = "Enter a valid email address";
   }
 
-  const mobileDigits = values.mobile.replace(/\D/g, "");
+const mobile = values.mobile.trim();
+const mobileDigits = mobile.replace(/\D/g, "");
+const hasValidMobileCharacters =
+  /^\+?[\d\s()-]+$/.test(mobile);
 
-  if (!values.mobile.trim()) {
-    errors.mobile = "Mobile is required";
-  } else if (
-    mobileDigits.length < 8 ||
-    mobileDigits.length > 15
-  ) {
-    errors.mobile = "Enter a valid mobile number";
-  }
+if (!mobile) {
+  errors.mobile = "Mobile is required";
+} else if (
+  !hasValidMobileCharacters ||
+  mobileDigits.length < 8 ||
+  mobileDigits.length > 15
+) {
+  errors.mobile = "Enter a valid mobile number";
+}
 
   if (!values.postcode.trim()) {
     errors.postcode = "Postcode is required";
@@ -132,9 +133,9 @@ export const LeadForm = ({
     setSuccessMessage("");
   };
 
-  const handleSubmit = async (
-    event: FormEvent<HTMLFormElement>,
-  ) => {
+ const handleSubmit = async (
+  event: SubmitEvent<HTMLFormElement>,
+) => {
     event.preventDefault();
 
     const validationErrors = validateForm(values);
@@ -198,12 +199,13 @@ export const LeadForm = ({
       >
         <div className="form-field">
           <label htmlFor="name">Name</label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            value={values.name}
+         <input
+  id="name"
+  name="name"
+  type="text"
+  autoComplete="name"
+  maxLength={100}
+  value={values.name}
             onChange={(event) =>
               updateField("name", event.target.value)
             }
@@ -326,7 +328,7 @@ export const LeadForm = ({
                   }
                 />
 
-                <span>{serviceLabels[service]}</span>
+                <span>{SERVICE_LABELS[service]}</span>
               </label>
             ))}
           </div>

@@ -1,6 +1,6 @@
-import type {
-  Lead,
-  ServiceType,
+import {
+  SERVICE_LABELS,
+  type Lead,
 } from "../types/lead";
 
 interface LeadsListProps {
@@ -9,12 +9,6 @@ interface LeadsListProps {
   error: string;
   onRetry: () => void;
 }
-
-const serviceLabels: Record<ServiceType, string> = {
-  delivery: "Delivery",
-  "pick-up": "Pick-up",
-  payment: "Payment",
-};
 
 const formatCreatedAt = (createdAt: string): string =>
   new Intl.DateTimeFormat("en-AU", {
@@ -89,7 +83,7 @@ export const LeadsList = ({
             >
               {lead.services.map((service) => (
                 <span className="service-tag" key={service}>
-                  {serviceLabels[service]}
+                  {SERVICE_LABELS[service]}
                 </span>
               ))}
             </div>

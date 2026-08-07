@@ -62,12 +62,8 @@ function App() {
     <>
       <header className="site-header">
         <div className="header-content">
-          <span className="brand-mark" aria-hidden="true">
-  <svg
-    viewBox="0 0 32 32"
-    role="img"
-    focusable="false"
-  >
+         <span className="brand-mark" aria-hidden="true">
+  <svg viewBox="0 0 32 32" focusable="false">
     <circle cx="10" cy="10" r="4" />
     <circle cx="22" cy="10" r="4" />
     <circle cx="16" cy="22" r="4" />

@@ -12,7 +12,6 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
-  /* Brand */
   --color-brand-50: #edfbf7;
   --color-brand-100: #d8f7ee;
   --color-brand-200: #aeead9;
@@ -21,34 +20,24 @@
   --color-brand-700: #00735b;
   --color-brand-800: #005b48;
   --color-brand-900: #003d30;
-
-  /* Text */
   --color-ink: #012e1b;
   --color-text: #193b30;
   --color-text-muted: #66776f;
   --color-text-subtle: #84918c;
   --color-on-brand: #ffffff;
-
-  /* Surfaces */
   --color-background: #f4f8f6;
   --color-surface: #ffffff;
   --color-surface-soft: #f8fbfa;
   --color-surface-green: #edf9f5;
-
-  /* Borders */
   --color-border: #dce7e2;
   --color-border-strong: #c8d7d1;
-
-  /* Status */
   --color-error: #a43f34;
   --color-error-background: #fff3f1;
   --color-error-border: #edc9c4;
-
   --color-success: #087158;
   --color-success-background: #eaf8f3;
   --color-success-border: #b8dfd2;
 
-  /* Effects */
   --shadow-panel: 0 18px 50px rgb(1 46 27 / 8%);
   --shadow-card: 0 8px 24px rgb(1 46 27 / 6%);
   --shadow-button: 0 8px 20px rgb(0 115 91 / 20%);
@@ -98,11 +87,6 @@ input {
 
 button {
   -webkit-tap-highlight-color: transparent;
-}
-
-input,
-button {
-  appearance: none;
 }
 
 ::selection {

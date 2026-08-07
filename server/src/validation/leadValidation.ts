@@ -69,16 +69,19 @@ export const validateCreateLead = (
     errors.email = "Enter a valid email address";
   }
 
-  const mobileDigits = mobile.replace(/\D/g, "");
+ const mobileDigits = mobile.replace(/\D/g, "");
+const hasValidMobileCharacters =
+  /^\+?[\d\s()-]+$/.test(mobile);
 
-  if (!mobile) {
-    errors.mobile = "Mobile is required";
-  } else if (
-    mobileDigits.length < 8 ||
-    mobileDigits.length > 15
-  ) {
-    errors.mobile = "Enter a valid mobile number";
-  }
+if (!mobile) {
+  errors.mobile = "Mobile is required";
+} else if (
+  !hasValidMobileCharacters ||
+  mobileDigits.length < 8 ||
+  mobileDigits.length > 15
+) {
+  errors.mobile = "Enter a valid mobile number";
+}
 
   if (!postcode) {
     errors.postcode = "Postcode is required";

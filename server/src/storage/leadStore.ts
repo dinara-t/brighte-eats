@@ -12,11 +12,19 @@ const ensureDataFile = async (): Promise<string> => {
 
   await mkdir(dataDirectory, { recursive: true });
 
-  try {
-    await readFile(dataFile, "utf8");
-  } catch {
+ try {
+  await readFile(dataFile, "utf8");
+} catch (error) {
+  if (
+    error instanceof Error &&
+    "code" in error &&
+    error.code === "ENOENT"
+  ) {
     await writeFile(dataFile, "[]", "utf8");
+  } else {
+    throw error;
   }
+}
 
   return dataFile;
 };
@@ -34,8 +42,8 @@ export const getLeads = async (): Promise<Lead[]> => {
 };
 
 export const addLead = async (lead: Lead): Promise<Lead> => {
-  const dataFile = await ensureDataFile();
   const leads = await getLeads();
+  const dataFile = getDataFile();
 
   leads.push(lead);
 

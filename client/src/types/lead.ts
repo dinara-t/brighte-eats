@@ -6,6 +6,12 @@ export const SERVICE_TYPES = [
 
 export type ServiceType = (typeof SERVICE_TYPES)[number];
 
+export const SERVICE_LABELS: Record<ServiceType, string> = {
+  delivery: "Delivery",
+  "pick-up": "Pick-up",
+  payment: "Payment",
+};
+
 export interface CreateLeadInput {
   name: string;
   email: string;
